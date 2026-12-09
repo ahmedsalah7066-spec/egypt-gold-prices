@@ -17,10 +17,17 @@ Daily Egyptian local-market gold & silver prices (EGP per gram), updated automat
   "updatedAt": "2026-12-09T10:17:00+02:00",
   "source": "iSagha",
   "sourceType": "local",
-  "gold": { "24": 6580.0, "21": 5760.0, "18": 4935.0 },
-  "silver": { "999": 95.0 }
+  "gold": { "24": 6737.25, "21": 5895.0, "18": 5052.75 },
+  "goldSell": { "24": 6794.25, "21": 5945.0, "18": 5095.75 },
+  "silver": { "999": 80.0 },
+  "silverSell": { "999": 83.0 }
 }
 ```
+
+- `gold` / `silver`: سعر **الشراء** (السعر الذي يشتري به الصائغ منك) / dealer buy price.
+- `goldSell` / `silverSell`: سعر **البيع** (السعر الذي يبيع به الصائغ) / dealer sell price.
+
+المصدر: [آي صاغة iSagha](https://market.isagha.com/prices) — يُقرأ مرتين يومياً فقط.
 
 `sourceType` = `local` (سعر الصاغة) أو `global` (السعر العالمي محوّلاً للجنيه، يُستخدم فقط لو تعذّر الوصول لأسعار الصاغة).
 

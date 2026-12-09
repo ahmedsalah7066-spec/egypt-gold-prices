@@ -44,6 +44,7 @@ UA = "Mozilla/5.0 (compatible; egypt-gold-prices/1.0; +https://github.com/ahmeds
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
 LOCAL_SOURCES = [
+    {"name": "iSagha", "url": "https://market.isagha.com/", "parser": "isagha"},
     {"name": "iSagha", "url": "https://isagha.com/"},
     {"name": "Gold Price Today Egypt", "url": "https://egypt.gold-price-today.com/"},
 ]
@@ -83,6 +84,40 @@ def numbers_after(text: str, label_regex: str, window: int = 160) -> list[float]
 def pick(nums: list[float], lo: float, hi: float) -> float | None:
     ok = [n for n in nums if lo <= n <= hi]
     return ok[0] if ok else None
+
+
+def _num(x: str) -> float:
+    return float(x.replace(",", "").replace("٬", ""))
+
+
+def parse_isagha(text: str) -> dict | None:
+    """iSagha price table: "عيار 21 <buy> <sell> <change>"; gold first, then silver.
+
+    "شراء" (buy) is what the shop pays the customer; "بيع" (sell) is what it charges.
+    The feed's "gold"/"silver" use the buy price (the realisable value of the metal);
+    the sell price is kept in "goldSell"/"silverSell" for reference.
+    """
+    num = r"(\d[\d,]*(?:\.\d+)?)"
+    silver_at = text.find("فضة ·")
+    gold_part = text[:silver_at] if silver_at > 0 else text
+    gold, gold_sell = {}, {}
+    for k in ("24", "21", "18"):
+        m = re.search(rf"عيار\s*{k}\s+{num}\s+{num}", gold_part)
+        if m:
+            gold[k], gold_sell[k] = _num(m.group(1)), _num(m.group(2))
+    if "21" not in gold:
+        return None
+    g21 = gold["21"]
+    for k, ratio in (("24", 24 / 21), ("18", 18 / 21)):
+        if k not in gold or not (0.94 <= gold[k] / (g21 * ratio) <= 1.06):
+            return None
+    out = {"gold": gold, "goldSell": gold_sell}
+    if silver_at > 0:
+        m = re.search(rf"عيار\s*999\s+{num}\s+{num}", text[silver_at:])
+        if m:
+            out["silver"] = {"999": _num(m.group(1))}
+            out["silverSell"] = {"999": _num(m.group(2))}
+    return out
 
 
 def parse_local(text: str) -> dict | None:
@@ -142,7 +177,8 @@ def main() -> int:
 
     for src in LOCAL_SOURCES:
         try:
-            parsed = parse_local(page_text(get(src["url"])))
+            text = page_text(get(src["url"]))
+            parsed = parse_isagha(text) if src.get("parser") == "isagha" else parse_local(text)
             print(f"{src['url']}: {parsed}", file=sys.stderr)
             if parsed:
                 result, source, source_type = parsed, src["name"], "local"
