@@ -151,9 +151,17 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             print(f"{src['url']}: ERROR {e}", file=sys.stderr)
 
+    glob = global_prices()
     if result is None:
-        result = global_prices()
+        result = glob
         source, source_type = "Global spot (fawazahmed0/exchange-api)", "global"
+    elif glob and "silver" in glob:
+        # Validate the local silver price against the global spot; replace it if implausible.
+        g_silver = glob["silver"]["999"]
+        local_silver = result.get("silver", {}).get("999")
+        if not local_silver or not (0.8 <= local_silver / g_silver <= 1.5):
+            print(f"Silver: local {local_silver} rejected, using global {g_silver}", file=sys.stderr)
+            result["silver"] = glob["silver"]
 
     if result is None:
         print("All sources failed; keeping previous latest.json", file=sys.stderr)
