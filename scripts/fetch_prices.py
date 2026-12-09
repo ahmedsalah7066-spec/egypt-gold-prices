@@ -44,7 +44,6 @@ UA = "Mozilla/5.0 (compatible; egypt-gold-prices/1.0; +https://github.com/ahmeds
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
 LOCAL_SOURCES = [
-    {"name": "iSagha", "url": "https://isagha.com/ar/prices"},
     {"name": "iSagha", "url": "https://isagha.com/"},
     {"name": "Gold Price Today Egypt", "url": "https://egypt.gold-price-today.com/"},
 ]

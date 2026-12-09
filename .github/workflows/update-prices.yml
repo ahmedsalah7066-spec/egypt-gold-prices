@@ -33,4 +33,6 @@ jobs:
           else
             git commit -m "Update prices $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
+            # Refresh the jsDelivr CDN cache so apps get the new price right away
+            curl -s -o /dev/null https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/latest.json || true
           fi
