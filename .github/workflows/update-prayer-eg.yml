@@ -1,0 +1,51 @@
+name: Update Egypt official prayer times
+
+on:
+  schedule:
+    # 02:23 Cairo time on the 1st-3rd (new month) and the 15th (refresh check)
+    - cron: "23 0 1,2,3,15 * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-download even if this month is already complete"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-data-push
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch prayer times
+        env:
+          FORCE: ${{ github.event.inputs.force == 'true' && '1' || '' }}
+        run: |
+          if [ "$(TZ=Africa/Cairo date +%d)" = "15" ]; then export FORCE=1; fi
+          python scripts/fetch_prayer_eg.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/prayer
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          changed=$(git diff --cached --name-only)
+          git commit -m "Update Egypt prayer times $(TZ=Africa/Cairo date +%Y-%m)"
+          git pull --rebase
+          git push
+          # Make the new files visible on jsDelivr right away
+          for f in $changed; do
+            curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/$f" || true
+          done

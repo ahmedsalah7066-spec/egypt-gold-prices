@@ -34,3 +34,31 @@ Daily Egyptian local-market gold & silver prices (EGP per gram), updated automat
 ## تنبيه / Disclaimer
 
 الأسعار استرشادية وقد تختلف عن سعر محل الصاغة الفعلي. Prices are indicative only.
+
+---
+
+## مواقيت الصلاة الرسمية في مصر
+
+مواقيت الصلاة الشهرية الرسمية الصادرة عن **الهيئة المصرية العامة للمساحة** لـ 77 مدينة مصرية، تُسحب من موقع دار الإفتاء المصرية (وموقع الهيئة كمصدر احتياطي) أول كل شهر، ويُعاد التحقق منها يوم 15.
+
+**الرابط لكل مدينة:**
+```
+https://cdn.jsdelivr.net/gh/ahmedsalah7066-spec/egypt-gold-prices@main/data/prayer/eg/YYYY-MM/<city-id>.json
+```
+مثال: `data/prayer/eg/2026-12/cairo.json`
+
+**قائمة المدن وإحداثياتها:** `data/prayer/eg/cities.json`
+
+**شكل الملف:**
+```json
+{
+  "country": "EG", "month": "2026-12", "timezone": "Africa/Cairo",
+  "authority": "Egyptian General Survey Authority", "source": "dar-alifta",
+  "city": {"id": "cairo", "nameAr": "القاهرة", "nameEn": "Cairo", "lat": 30.0444, "lon": 31.2357},
+  "days": [{"day": 1, "fajr": "05:01", "sunrise": "06:33", "dhuhr": "11:44", "asr": "14:35", "maghrib": "16:55", "isha": "18:17"}]
+}
+```
+الأوقات بتوقيت مصر المحلي (24 ساعة) كما نشرتها الهيئة بالضبط، شاملة التوقيت الصيفي.
+
+### Official Egypt prayer times (English)
+Monthly official timetables from the Egyptian General Survey Authority for 77 cities, scraped from Dar al-Ifta (ESA as fallback) on the 1st–3rd of each month and re-checked on the 15th. One small JSON per city per month at `data/prayer/eg/YYYY-MM/<city-id>.json`; city coordinates in `data/prayer/eg/cities.json`. Every month is validated (complete days, ordered times, within 15 minutes of an astronomical estimate) before it is published.
