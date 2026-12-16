@@ -23,6 +23,8 @@ jobs:
           python-version: "3.12"
       - name: Fetch prices
         run: python scripts/fetch_prices.py
+      - name: Build combined history (data/series.json)
+        run: python scripts/build_series.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -36,4 +38,5 @@ jobs:
             git push
             # Refresh the jsDelivr CDN cache so apps get the new price right away
             curl -s -o /dev/null https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/latest.json || true
+            curl -s -o /dev/null https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/series.json || true
           fi

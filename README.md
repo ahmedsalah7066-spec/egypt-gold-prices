@@ -8,6 +8,7 @@ Daily Egyptian local-market gold & silver prices (EGP per gram), updated automat
 
 - آخر سعر / Latest: `https://cdn.jsdelivr.net/gh/ahmedsalah7066-spec/egypt-gold-prices@main/data/latest.json`
 - سعر يوم محدد / A given day: `https://cdn.jsdelivr.net/gh/ahmedsalah7066-spec/egypt-gold-prices@main/data/history/YYYY-MM-DD.json`
+- كل الأيام في ملف واحد (للرسوم البيانية) / All days in one file (for charts): `https://cdn.jsdelivr.net/gh/ahmedsalah7066-spec/egypt-gold-prices@main/data/series.json`
 
 ## الصيغة / Format
 
@@ -20,9 +21,24 @@ Daily Egyptian local-market gold & silver prices (EGP per gram), updated automat
   "gold": { "24": 6737.25, "21": 5895.0, "18": 5052.75 },
   "goldSell": { "24": 6794.25, "21": 5945.0, "18": 5095.75 },
   "silver": { "999": 80.0 },
-  "silverSell": { "999": 83.0 }
+  "silverSell": { "999": 83.0 },
+  "usdEgp": 54.24
 }
 ```
+
+- `usdEgp`: سعر الدولار في السوق بالجنيه (من fawazahmed0/currency-api). اختياري / market USD→EGP rate (optional).
+
+### series.json
+```json
+{
+  "currency": "EGP",
+  "updatedAt": "2026-12-16T04:28:34+02:00",
+  "days": [
+    {"d": "2026-12-09", "s21": 5945.0, "b21": 5895.0, "s24": 6794.25, "s18": 5095.75, "usd": 54.07, "src": "local"}
+  ]
+}
+```
+`s21`/`s24`/`s18` = سعر البيع، `b21` = سعر الشراء، `usd` = الدولار، `src` = `local` أو `global`. الأيام مرتبة من الأقدم للأحدث، وأي قيمة مش متاحة بتتشال من اليوم بتاعها.
 
 - `gold` / `silver`: سعر **الشراء** (السعر الذي يشتري به الصائغ منك) / dealer buy price.
 - `goldSell` / `silverSell`: سعر **البيع** (السعر الذي يبيع به الصائغ) / dealer sell price.

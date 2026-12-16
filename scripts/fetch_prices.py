@@ -8,7 +8,8 @@ Output (data/latest.json and data/history/YYYY-MM-DD.json):
   "source": "<source name>",
   "sourceType": "local" | "global",
   "gold": {"24": 0.0, "21": 0.0, "18": 0.0},
-  "silver": {"999": 0.0}
+  "silver": {"999": 0.0},
+  "usdEgp": 0.0          # market USD->EGP rate (optional; omitted if unavailable)
 }
 
 Strategy:
@@ -163,6 +164,18 @@ def global_prices() -> dict | None:
     return out
 
 
+def usd_egp() -> float | None:
+    """Market USD->EGP rate (keyless). Returns None if no sane value is available."""
+    for tmpl in GLOBAL_URLS:
+        try:
+            rate = float(json.loads(get(tmpl.format(m="usd")))["usd"]["egp"])
+            if 10 <= rate <= 500:
+                return round(rate, 4)
+        except Exception as e:  # noqa: BLE001
+            print(f"  usd via {tmpl}: {e}", file=sys.stderr)
+    return None
+
+
 def previous_21k() -> float | None:
     try:
         with open(os.path.join(DATA, "latest.json"), encoding="utf-8") as f:
@@ -214,6 +227,9 @@ def main() -> int:
         "sourceType": source_type,
         **result,
     }
+    usd = usd_egp()
+    if usd:
+        doc["usdEgp"] = usd
     os.makedirs(HISTORY, exist_ok=True)
     body = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
     with open(os.path.join(DATA, "latest.json"), "w", encoding="utf-8") as f:
