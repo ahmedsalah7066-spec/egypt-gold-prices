@@ -187,7 +187,9 @@ def deposits_history(today: dt.date) -> list[dict]:
     log("deposits header:", rows[:2])
     if not rows:
         return []
-    header = [h.replace("&gt;", ">").replace("&lt;", "<") for h in rows[0]]
+    hdr_i = next((i for i, r in enumerate(rows) if r and r[0].strip().lower() in ("month", "date")), 0)
+    header = [h.replace("&gt;", ">").replace("&lt;", "<") for h in rows[hdr_i]]
+    rows = rows[hdr_i:]
     cols = {}
     for idx, h in enumerate(header):
         for pat, key in TENORS:
@@ -253,7 +255,7 @@ def main() -> int:
         "source": "Central Bank of Egypt (cbe.org.eg)",
         "sourceUrls": {k: BASE + v for k, v in PAGES.items() if k != "depositsLatest"},
         "notes": {
-            "overnight": "CBE overnight deposit/lending rate (policy corridor). Not a bank certificate yield.",
+            "overnight": "CBE overnight deposit/lending rate (policy corridor), history available from 2014-07. Not a bank certificate yield.",
             "depositAverages": "Weighted average rates on outstanding EGP deposits, sample of ~23 banks, monthly.",
             "usdMonthly": "CBE official USD/EGP sell rate; avg = monthly mean, last = last published day of the month.",
         },
