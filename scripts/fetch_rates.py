@@ -78,7 +78,7 @@ def num(s: str) -> float | None:
 
 
 def parse_date(s: str) -> dt.date | None:
-    s = s.strip()
+    s = re.sub(r"\s*-\s*", "-", s.strip()) if re.fullmatch(r"[A-Za-z]{3,9}\s*-\s*\d{4}", s.strip()) else s.strip()
     for f in ("%d %b %Y", "%d %B %Y", "%d/%m/%Y", "%Y-%m-%d", "%b %Y", "%B %Y", "%b-%Y", "%m/%Y"):
         try:
             return dt.datetime.strptime(s, f).date()
@@ -184,7 +184,7 @@ def deposits_latest() -> dict | None:
 def deposits_history(today: dt.date) -> list[dict]:
     """Best effort: the historical table. Column labels are matched by tenor."""
     rows = historical(PAGES["deposits"], dt.date(2015, 1, 1), today)
-    log("deposits header:", rows[:4], rows[-2:])
+    log("deposits header:", rows[:2])
     if not rows:
         return []
     hdr_i = next((i for i, r in enumerate(rows) if r and r[0].strip().lower() in ("month", "date")), 0)
