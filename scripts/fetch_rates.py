@@ -91,7 +91,7 @@ def historical(path: str, start: dt.date, end: dt.date, extra: list[tuple[str, s
     """Submit a CBE historical-data form and return table rows (header row first)."""
     op = opener()
     page = get(op, BASE + path)
-    form_m = re.search(r'<form action="(/api/statistics/[A-Za-z]+)"[^>]*id="historicalDataForm"', page)
+    form_m = re.search(r'<form[^>]*action="(/api/statistics/[A-Za-z]+)"[^>]*id="historicalDataForm"', page)
     if not form_m:
         raise RuntimeError(f"no historical form on {path}")
 
