@@ -1,0 +1,38 @@
+name: Update Egypt inflation & CBE rates
+
+on:
+  schedule:
+    # Daily at 09:47 Cairo (UTC+2). New inflation is usually published around the 10th.
+    - cron: "47 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-data-push
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch inflation & policy rates
+        run: python scripts/fetch_macro.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/macro.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update macro data $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase
+            git push
+            curl -s -o /dev/null https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/macro.json || true
+          fi

@@ -53,6 +53,28 @@ Daily Egyptian local-market gold & silver prices (EGP per gram), updated automat
 
 ---
 
+## التضخم وأسعار فايدة البنك المركزي / Egypt inflation & CBE rates
+
+`https://cdn.jsdelivr.net/gh/ahmedsalah7066-spec/egypt-gold-prices@main/data/macro.json`
+
+من موقع **البنك المركزي المصري** مباشرة، وبيتحدّث تلقائياً كل يوم (التضخم الجديد بينزل عادة حوالي يوم 10 في الشهر).
+Official data from the Central Bank of Egypt, checked daily.
+
+```json
+{
+  "updatedAt": "2026-12-17T09:47:00+02:00",
+  "latestMonth": "2026-11",
+  "cpiBase": "2010-01 = 100 (chained from CBE monthly urban headline m/m)",
+  "policy": {"overnightDeposit": 20.0, "overnightLending": 21.0, "asOf": "2026-12-17"},
+  "months": [{"m": "2010-01", "cpi": 100.0, "yy": 13.904, "mm": 0.0, "core": 7.391}]
+}
+```
+- `yy` / `mm`: التضخم السنوي / الشهري (حضر، الرقم الرئيسي) بالنسبة المئوية. `core`: التضخم الأساسي السنوي.
+- `cpi`: مؤشر أسعار محسوب من التضخم الشهري المنشور، بداية من يناير 2010 = 100. للمقارنة بين أي شهرين: `cpi(الشهر الأحدث) ÷ cpi(الشهر الأقدم)`.
+- `policy`: سعر عائد الإيداع والإقراض لليلة واحدة، و`asOf` = أول يوم اتشاف فيه السعر ده.
+
+---
+
 ## مواقيت الصلاة الرسمية في مصر
 
 مواقيت الصلاة الشهرية الرسمية الصادرة عن **الهيئة المصرية العامة للمساحة** لـ 77 مدينة مصرية، تُسحب من موقع دار الإفتاء المصرية (وموقع الهيئة كمصدر احتياطي) أول كل شهر، ويُعاد التحقق منها يوم 15.
