@@ -184,7 +184,7 @@ def deposits_latest() -> dict | None:
 def deposits_history(today: dt.date) -> list[dict]:
     """Best effort: the historical table. Column labels are matched by tenor."""
     rows = historical(PAGES["deposits"], dt.date(2015, 1, 1), today)
-    log("deposits header:", rows[:2])
+    log("deposits header:", rows[:4], rows[-2:])
     if not rows:
         return []
     hdr_i = next((i for i, r in enumerate(rows) if r and r[0].strip().lower() in ("month", "date")), 0)
