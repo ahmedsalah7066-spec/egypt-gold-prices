@@ -1,8 +1,8 @@
 # egypt-gold-prices
 
-أسعار الذهب والفضة في السوق المصري (الصاغة) بالجنيه للجرام، تتحدّث تلقائياً مرتين يومياً عبر GitHub Actions.
+أسعار الذهب والفضة في السوق المصري (الصاغة) بالجنيه للجرام، تتحدّث تلقائياً كل 3 ساعات تقريباً عبر GitHub Actions.
 
-Daily Egyptian local-market gold & silver prices (EGP per gram), updated automatically twice a day by GitHub Actions.
+Daily Egyptian local-market gold & silver prices (EGP per gram), updated automatically about every 3 hours by GitHub Actions.
 
 ## الروابط / Endpoints
 
@@ -43,7 +43,7 @@ Daily Egyptian local-market gold & silver prices (EGP per gram), updated automat
 - `gold` / `silver`: سعر **الشراء** (السعر الذي يشتري به الصائغ منك) / dealer buy price.
 - `goldSell` / `silverSell`: سعر **البيع** (السعر الذي يبيع به الصائغ) / dealer sell price.
 
-المصدر: [آي صاغة iSagha](https://market.isagha.com/prices) — يُقرأ مرتين يومياً فقط.
+المصدر: [آي صاغة iSagha](https://market.isagha.com/prices) — يُقرأ كل 3 ساعات تقريباً.
 
 `sourceType` = `local` (سعر الصاغة) أو `global` (السعر العالمي محوّلاً للجنيه، يُستخدم فقط لو تعذّر الوصول لأسعار الصاغة).
 
@@ -99,7 +99,7 @@ https://cdn.jsdelivr.net/gh/ahmedsalah7066-spec/egypt-gold-prices@main/data/pray
 الأوقات بتوقيت مصر المحلي (24 ساعة) كما نشرتها الهيئة بالضبط، شاملة التوقيت الصيفي.
 
 ### Official Egypt prayer times (English)
-Monthly official timetables from the Egyptian General Survey Authority for 77 cities, scraped from Dar al-Ifta (ESA as fallback) on the 1st–3rd of each month and re-checked on the 15th. One small JSON per city per month at `data/prayer/eg/YYYY-MM/<city-id>.json`; city coordinates in `data/prayer/eg/cities.json`. Every month is validated (complete days, ordered times, within 15 minutes of an astronomical estimate) before it is published.
+Monthly official timetables from the Egyptian General Survey Authority for 77 cities, scraped from Dar al-Ifta (ESA as fallback). Checked every 6 hours; from the 20th the next month is fetched in advance, and each month is re-checked on the 15th. One small JSON per city per month at `data/prayer/eg/YYYY-MM/<city-id>.json`; city coordinates in `data/prayer/eg/cities.json`. Every month is validated (complete days, ordered times, within 15 minutes of an astronomical estimate) before it is published.
 
 ### فايدة البنك المركزي وسعر الدولار الرسمي / CBE interest & official USD history
 

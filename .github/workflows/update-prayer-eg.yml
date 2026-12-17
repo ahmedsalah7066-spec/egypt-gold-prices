@@ -2,8 +2,10 @@ name: Update Egypt official prayer times
 
 on:
   schedule:
-    # 02:23 Cairo time on the 1st-3rd (new month) and the 15th (refresh check)
-    - cron: "23 0 1,2,3,15 * *"
+    # Every 6 hours. GitHub often delays or drops scheduled runs; a run is cheap
+    # when the month is already complete. From the 20th, next month is also
+    # fetched so the app has it before the month starts.
+    - cron: "23 */6 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -30,9 +32,21 @@ jobs:
         env:
           FORCE: ${{ github.event.inputs.force == 'true' && '1' || '' }}
         run: |
-          if [ "$(TZ=Africa/Cairo date +%d)" = "15" ]; then export FORCE=1; fi
+          day=$(TZ=Africa/Cairo date +%-d)
+          # Refresh once a month in case the authority corrected its table
+          if [ "$day" = "15" ] && [ "$(TZ=Africa/Cairo date +%-H)" -lt 6 ]; then export FORCE=1; fi
           python scripts/fetch_prayer_eg.py
+      - name: Fetch next month in advance
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ "$(TZ=Africa/Cairo date +%-d)" -ge 20 ]; then
+            FORCE= python scripts/fetch_prayer_eg.py "$(TZ=Africa/Cairo date -d "$(TZ=Africa/Cairo date +%Y-%m-01) +1 month" +%Y-%m)"
+          else
+            echo "Before the 20th, nothing to do"
+          fi
       - name: Commit if changed
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
@@ -42,7 +56,7 @@ jobs:
             exit 0
           fi
           changed=$(git diff --cached --name-only)
-          git commit -m "Update Egypt prayer times $(TZ=Africa/Cairo date +%Y-%m)"
+          git commit -m "Update Egypt prayer times $(TZ=Africa/Cairo date +%Y-%m-%dT%H:%M)"
           git pull --rebase
           git push
           # Make the new files visible on jsDelivr right away

@@ -2,8 +2,9 @@ name: Update Egypt gold prices
 
 on:
   schedule:
-    # 08:17 and 16:17 Cairo time (UTC+2)
-    - cron: "17 6,14 * * *"
+    # Every 3 hours. GitHub often delays or drops scheduled runs, so frequent
+    # runs keep prices fresh; a commit is only made when the price changed.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
