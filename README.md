@@ -100,3 +100,23 @@ https://cdn.jsdelivr.net/gh/ahmedsalah7066-spec/egypt-gold-prices@main/data/pray
 
 ### Official Egypt prayer times (English)
 Monthly official timetables from the Egyptian General Survey Authority for 77 cities, scraped from Dar al-Ifta (ESA as fallback) on the 1st–3rd of each month and re-checked on the 15th. One small JSON per city per month at `data/prayer/eg/YYYY-MM/<city-id>.json`; city coordinates in `data/prayer/eg/cities.json`. Every month is validated (complete days, ordered times, within 15 minutes of an astronomical estimate) before it is published.
+
+### فايدة البنك المركزي وسعر الدولار الرسمي / CBE interest & official USD history
+
+`https://cdn.jsdelivr.net/gh/ahmedsalah7066-spec/egypt-gold-prices@main/data/rates.json`
+
+ملف منفصل عن `macro.json` (عشان أي تطبيق بيقرا `macro.json` ما يتأثرش). بيتحدّث تلقائياً كل يوم من نفس الـ workflow.
+```json
+{
+  "overnight": {"deposit": 20.0, "lending": 21.0, "since": "2026-11-01",
+                "changes": [{"d": "2014-07-20", "deposit": 9.25, "lending": 10.25}]},
+  "overnightMonthly": [{"m": "2014-07", "deposit": 9.25}],
+  "depositAverages": {"latestMonth": "2026-10",
+                      "months": [{"m": "2015-01", "1-3m": 7.2, "3-6m": 7.5, "6-12m": 8.9}]},
+  "usdMonthly": [{"m": "2016-01", "avg": 7.8301, "last": 7.8301}]
+}
+```
+- `overnight` / `overnightMonthly`: سعر عائد الإيداع لليلة واحدة (كل تغيير من يوليو 2014، والسعر الساري آخر كل شهر). **ده مش عائد الشهادات**، بس الشهادات بتتحرك معاه.
+- `depositAverages`: متوسط مرجّح لفايدة الودائع القائمة بالجنيه حسب المدة (عينة ~23 بنك)، شهري من يناير 2015.
+- `usdMonthly`: سعر البيع الرسمي للدولار من البنك المركزي — `avg` متوسط الشهر، `last` آخر يوم منشور فيه. من يناير 2016.
+- لو مصدر فشل، القيم القديمة بتاعته بتفضل زي ما هي والباقي بيتحدّث.
