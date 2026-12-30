@@ -1,6 +1,6 @@
 {
   "currency": "EGP",
-  "updatedAt": "2026-12-30T18:59:22+02:00",
+  "updatedAt": "2026-12-31T01:37:20+02:00",
   "source": "iSagha",
   "sourceType": "local",
   "gold": {
@@ -19,5 +19,5 @@
   "silverSell": {
     "999": 76.0
   },
-  "usdEgp": 53.8847
+  "usdEgp": 53.7922
 }
